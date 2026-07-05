@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soto Calcos | Impresión 3D - Calidad y Diseño Único</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;700&family=Poppins:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- CONFIGURACIÓN DE COLORES EXACTOS DE TUS PALETAS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // PALETA PROFESIONAL & TÉCNICO
+                        p1: '#111827', p2: '#00B4D8', p3: '#F0F4F8', p4: '#1F2937', p5: '#90E0EF',
+                        // PALETA CREATIVO & PREMIUM
+                        c1: '#7C3AED', c2: '#EC4899', c3: '#EDE9FE', c4: '#4C1D95', c5: '#BE185D',
+                        // PALETA NATURAL & SUSTENTABLE
+                        n1: '#10B981', n2: '#F59E0B', n3: '#ECFDF5', n4: '#065F46', n5: '#92400E',
+                        // PALETA ENERGÉTICO & MODERNO (PARA INCENTIVAR COMPRA)
+                        e1: '#EF4444', e2: '#F97316', e3: '#FFF7ED', e4: '#991B1B', e5: '#9A3412',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .btn-compra { background: linear-gradient(135deg,#EF4444 0%,#F97316 100%); transition: all .3s ease; box-shadow:0 6px 20px rgba(239,68,68,.35); }
+        .btn-compra:hover { transform: translateY(-2px) scale(1.03); box-shadow:0 10px 28px rgba(239,68,68,.5); }
+        .card-producto { transition: all .35s ease; }
+        .card-producto:hover { transform: translateY(-7px); box-shadow:0 18px 40px rgba(0,180,216,.22); }
+        .cart-panel { transform: translateX(100%); transition: transform .4s ease; }
+        .cart-panel.abierto { transform: translateX(0); }
+        .fondo-gradiente { background: linear-gradient(135deg,#111827 0%,#1F2937 45%,#00B4D8 100%); }
+    </style>
+</head>
+<body class="bg-p3 text-p1">
+
+<!-- ========== BARRA SUPERIOR ========== -->
+<header class="fondo-gradiente text-white sticky top-0 z-40 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <i class="fa-solid fa-cube text-p5 text-3xl"></i>
+            <span class="font-oswald text-2xl tracking-wide">SOTO CALCOS</span>
+        </a>
+        <nav class="hidden md:flex gap-7 font-semibold">
+            <a href="#inicio" class="hover:text-p5">Inicio</a>
+            <a href="#productos" class="hover:text-p5">Productos 3D</a>
+            <a href="#nosotros" class="hover:text-p5">Nosotros</a>
+            <a href="#contacto" class="hover:text-p5">Contacto</a>
+        </nav>
+        <div class="flex items-center gap-3">
+            <a href="https://instagram.com/sotocalcos" target="_blank" class="text-xl hover:text-c2"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/543549596909" target="_blank" class="text-xl hover:text-n1"><i class="fa-brands fa-whatsapp"></i></a>
+            <button onclick="abrirCarrito()" class="relative bg-white/15 hover:bg-white/25 px-4 py-2 rounded-full">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="contador-carrito" class="absolute -top-2 -right-2 bg-e1 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ========== BANNER PRINCIPAL ========== -->
+<section id="inicio" class="fondo-gradiente text-white py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="font-oswald text-5xl md:text-7xl font-bold mb-4">DISEÑOS EN <span class="text-p5">IMPRESIÓN 3D</span></h1>
+        <p class="text-lg md:text-xl text-p3/90 mb-8 max-w-2xl mx-auto">Piezas únicas, personalizadas y con la mejor calidad técnica. Hechas a medida para vos.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#productos" class="btn-compra text-white font-bold px-10 py-4 rounded-full text-lg">
+                <i class="fa-solid fa-bag-shopping mr-2"></i> VER TODOS LOS PRODUCTOS
+            </a>
+            <a href="https://wa.me/543549596909?text=Hola!%20Quisiera%20hacer%20un%20pedido%20personalizado%20de%20impresión%203D" target="_blank" 
+               class="border-2 border-white hover:bg-white hover:text-p1 font-bold px-10 py-4 rounded-full text-lg transition">
+                <i class="fa-brands fa-whatsapp mr-2"></i> PEDIDO PERSONALIZADO
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CATEGORÍAS CON TUS PALETAS ========== -->
+<section class="py-14">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-p1 text-white p-6 rounded-2xl text-center"><i class="fa-solid fa-gears text-p2 text-3xl mb-2"></i><h3 class="font-oswald text-xl">TÉCNICOS</h3></div>
+        <div class="bg-c1 text-white p-6 rounded-2xl text-center"><i class="fa-solid fa-gem text-c2 text-3xl mb-2"></i><h3 class="font-oswald text-xl">PREMIUM</h3></div>
+        <div class="bg-n1 text-white p-6 rounded-2xl text-center"><i class="fa-solid fa-leaf text-n3 text-3xl mb-2"></i><h3 class="font-oswald text-xl">ECO</h3></div>
+        <div class="bg-e1 text-white p-6 rounded-2xl text-center"><i class="fa-solid fa-bolt text-e3 text-3xl mb-2"></i><h3 class="font-oswald text-xl">LIMITADOS</h3></div>
+    </div>
+</section>
+
+<!-- ========== CATÁLOGO DE PRODUCTOS ========== -->
+<section id="productos" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="font-oswald text-4xl md:text-5xl text-center text-p1 mb-2">NUESTROS PRODUCTOS 3D</h2>
+        <p class="text-center text-p4/70 mb-12 max-w-xl mx-auto">Cada pieza está impresa con materiales de primera y terminaciones impecables.</p>
+
+        <div id="lista-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- PRODUCTO 1 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-p5/40">
+                <div class="h-56 bg-gradient-to-br from-p2 to-p5 flex items-center justify-center text-7xl text-white"><i class="fa-solid fa-key"></i></div>
+                <div class="p-5">
+                    <h3 class="font-oswald text-xl text-p1">Llavero Personalizado</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Con tu nombre, logo o diseño. Resistente y con terminación suave.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$4.500</span>
+                        <button onclick="agregarAlCarrito(1,'Llavero Personalizado',4500)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+            <!-- PRODUCTO 2 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-c2/40">
+                <div class="h-56 bg-gradient-to-br from-c1 to-c2 flex items-center justify-center text-7xl text-white"><i class="fa-solid fa-seedling"></i></div>
+                <div class="p-5">
+                    <h3 class="font-oswald text-xl text-p1">Maceta Geométrica</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Diseño moderno, ideal para suculentas y plantas chicas. Impresa en PLA eco.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$9.800</span>
+                        <button onclick="agregarAlCarrito(2,'Maceta Geométrica',9800)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+            <!-- PRODUCTO 3 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-e2/40">
+                <div class="h-56 bg-gradient-to-br from-e1 to-e2 flex items-center justify-center text-7xl text-white"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="p-5">
+                    <h3 class="font-oswald text-xl text-p1">Soporte para Joystick</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Base antideslizante, compatible con PS4 / PS5 / Xbox. Orden y estilo en tu setup.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$12.900</span>
+                        <button onclick="agregarAlCarrito(3,'Soporte Joystick',12900)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+            <!-- PRODUCTO 4 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-n2/40">
+                <div class="h-56 bg-gradient-to-br from-n1 to-n2 flex items-center justify-center text-7xl text-white"><i class="fa-solid fa-ring"></i></div>
+                <div class="p-5">
+                    <h3 class="font-playfair text-xl text-p1">Anillo Diseño Exclusivo</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Pieza de autor, terminación premium. Tú eliges color y tamaño.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$16.500</span>
+                        <button onclick="agregarAlCarrito(4,'Anillo Premium',16500)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+            <!-- PRODUCTO 5 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-p2/40">
+                <div class="h-56 bg-gradient-to-br from-p4 to-p1 flex items-center justify-center text-7xl text-p5"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div class="p-5">
+                    <h3 class="font-oswald text-xl text-p1">Soporte Celular Escritorio</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Ángulo perfecto para videollamadas y videos. Estable y muy resistente.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$7.200</span>
+                        <button onclick="agregarAlCarrito(5,'Soporte Celular',7200)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+            <!-- PRODUCTO 6 -->
+            <div class="card-producto bg-p3 rounded-2xl overflow-hidden border border-c1/40">
+                <div class="h-56 bg-gradient-to-br from-c4 to-c5 flex items-center justify-center text-7xl text-white"><i class="fa-solid fa-dragon"></i></div>
+                <div class="p-5">
+                    <h3 class="font-oswald text-xl text-p1">Figura Coleccionable</h3>
+                    <p class="text-sm text-p4/80 mt-1 mb-3">Alto detalle, varios tamaños y colores. Ideal para regalar o exhibir.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-2xl text-e1">$22.000</span>
+                        <button onclick="agregarAlCarrito(6,'Figura Coleccionable',22000)" class="btn-compra text-white px-5 py-2 rounded-full text-sm font-bold">+ AGREGAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== POR QUÉ ELEGIRNOS ========== -->
+<section id="nosotros" class="py-16 bg-p1 text-white">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+        <h2 class="font-oswald text-4xl mb-10">¿POR QUÉ COMPRAR EN <span class="text-p2">SOTO CALCOS</span>?</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+            <div><i class="fa-solid fa-cube text-p2 text-4xl mb-3"></i><h4 class="font-bold text-lg mb-1">CALIDAD 3D</h4><p class="text-sm text-p3/80">Alta resolución y materiales certificados.</p></div>
+            <div><i class="fa-solid fa-palette text-c2 text-4xl mb-3"></i><h4 class="font-bold text-lg mb-1">100% PERSONALIZADO</h4><p class="text-sm text-p3/80">Diseños únicos adaptados a lo que querés.</p></div>
+            <div><i class="fa-solid fa-truck-fast text-e2 text-4xl mb-3"></i><h4 class="font-bold text-lg mb-1">ENTREGA RÁPIDA</h4><p class="text-sm text-p3/80">Producimos y despachamos en tiempo récord.</p></div>
+            <div><i class="fa-brands fa-whatsapp text-n1 text-4xl mb-3"></i><h4 class="font-bold text-lg mb-1">ATENCIÓN DIRECTA</h4><p class="text-sm text-p3/80">Te atendemos por WhatsApp al instante.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section id="contacto" class="py-16 bg-gradient-to-br from-c3 to-e3">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="font-oswald text-4xl mb-3">¿ALGUNA DUDA O PEDIDO ESPECIAL?</h2>
+        <p class="mb-8 text-p4/80">Escribinos por cualquiera de los dos canales, respondemos al toque.</p>
+        <div class="grid md:grid-cols-2 gap-6">
+            <a href="https://wa.me/543549596909" target="_blank" class="bg-n1 hover:bg-n4 text-white p-8 rounded-2xl transition">
+                <i class="fa-brands fa-whatsapp text-6xl mb-3"></i>
+                <h3 class="font-oswald text-2xl">WHATSAPP</h3>
+                <p class="mt-1 font-semibold">+54 3549 59-6909</p>
+            </a>
+            <a href="https://instagram.com/sotocalcos" target="_blank" class="bg-c2 hover:bg-c5 text-white p-8 rounded-2xl transition">
+                <i class="fa-brands fa-instagram text-6xl mb-3"></i>
+                <h3 class="font-oswald text-2xl">INSTAGRAM</h3>
+                <p class="mt-1 font-semibold">@sotocalcos</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-p4 text-p3/80 py-6 text-center text-sm">
+    © 2026 Soto Calcos · Impresión 3D · Todos los derechos reservados
+</footer>
+
+<!-- ========== CARRITO LATERAL ========== -->
+<div id="fondo-carrito" onclick="cerrarCarrito()" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+<aside id="carrito" class="cart-panel fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl flex flex-col">
+    <div class="bg-p1 text-white p-5 flex items-center justify-between">
+        <h3 class="font-oswald text-xl"><i class="fa-solid fa-cart-shopping mr-2"></i> TU PEDIDO</h3>
+        <button onclick="cerrarCarrito()" class="text-2xl">&times;</button>
+    </div>
+
+    <div id="carrito-vacio" class="flex-1 flex flex-col items-center justify-center text-p4/60 p-6">
+        <i class="fa-solid fa-bag-shopping text-6xl mb-3"></i>
+        <p>Todavía no agregaste productos</p>
+    </div>
+
+    <div id="carrito-lleno" class="flex-1 overflow-y-auto p-5 hidden">
+        <div id="lista-carrito"></div>
+    </div>
+
+    <div id="pie-carrito" class="border-t p-5 hidden">
+        <div class="flex justify-between text-lg mb-4">
+            <span class="font-semibold">TOTAL:</span>
+            <span id="total-carrito" class="font-extrabold text-2xl text-e1">$0</span>
+        </div>
+        <button onclick="enviarPorWhatsApp()" class="btn-compra w-full text-white font-bold py-4 rounded-full text-lg">
+            <i class="fa-brands fa-whatsapp mr-2"></i> ENVIAR PEDIDO POR WHATSAPP
+        </button>
+        <p class="text-xs text-center mt-3 text-p4/60">Al hacer clic te llevamos directo al chat con todo listo</p>
+    </div>
+</aside>
+
+<!-- ========== FUNCIONES JS ========== -->
+<script>
+    let carrito = JSON.parse(localStorage.getItem('carrito3d')||'[]');
+    const WHATSAPP = '543549596909';
+
+    function guardar(){ localStorage.setItem('carrito3d',JSON.stringify(carrito)); actualizarVista(); }
+    function agregarAlCarrito(id,nombre,precio){
+        const existe = carrito.find(p=>p.id===id);
+        existe ? existe.cantidad++ : carrito.push({id,nombre,precio,cantidad:1});
+        guardar(); abrirCarrito();
+    }
+    function cambiarCantidad(id,delta){
+        const p = carrito.find(p=>p.id===id);
+        if(!p) return;
+        p.cantidad += delta;
+        if(p.cantidad<=0) carrito = carrito.filter(x=>x.id!==id);
+        guardar();
+    }
+    function actualizarVista(){
+        const cont = document.getElementById('contador-carrito');
+        const vacio = document.getElementById('carrito-vacio');
+        const lleno = document.getElementById('carrito-lleno');
+        const pie = document.getElementById('pie-carrito');
+        const lista = document.getElementById('lista-carrito');
+        const total = carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+        const cant = carrito.reduce((s,p)=>s+p.cantidad,0);
+        cont.textContent = cant;
+        if(carrito.length===0){
+            vacio.classList.remove('hidden'); lleno.classList.add('hidden'); pie.classList.add('hidden');
+        }else{
+            vacio.classList.add('hidden'); lleno.classList.remove('hidden'); pie.classList.remove('hidden');
+            lista.innerHTML = carrito.map(p=>`
+                <div class="flex items-center justify-between gap-3 py-3 border-b">
+                    <div class="flex-1">
+                        <div class="font-semibold">${p.nombre}</div>
+                        <div class="text-sm text-p4/70">$${p.precio.toLocaleString('es-AR')} c/u</div>
+                        <div class="flex items-center gap-2 mt-1">
+                            <button onclick="cambiarCantidad(${p.id},-1)" class="w-7 h-7 bg-p3 rounded-full">-</button>
+                            <span class="font-bold w-6 text-center">${p.cantidad}</span>
+                            <button onclick="cambiarCantidad(${p.id},1)" class="w-7 h-7 bg-p3 rounded-full">+</button>
+                        </div>
+                    </div>
+                    <div class="font-bold text-e1">$${(p.precio*p.cantidad).toLocaleString('es-AR')}</div>
+                </div>
+            `).join('');
+            document.getElementById('total-carrito').textContent = '$'+total.toLocaleString('es-AR');
+        }
+    }
+    function abrirCarrito(){ document.getElementById('carrito').classList.add('abierto'); document.getElementById('fondo-carrito').classList.remove('hidden'); }
+    function cerrarCarrito(){ document.getElementById('carrito').classList.remove('abierto'); document.getElementById('fondo-carrito').classList.add('hidden'); }
+
+    function enviarPorWhatsApp(){
+        let msj = `🛒 *PEDIDO DESDE LA WEB - SOTO CALCOS*%0A%0A`;
+        let total = 0;
+        carrito.forEach(p=>{
+            const subt = p.precio*p.cantidad;
+            msj += `✅ ${p.cantidad}x ${p.nombre} — $${subt.toLocaleString('es-AR')}%0A`;
+            total += subt;
+        });
+        msj += `%0A💰 *TOTAL: $${total.toLocaleString('es-AR')}*%0A%0A📲 Enviado desde la tienda online`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${msj}`,'_blank');
+    }
+
+    actualizarVista();
+</script>
+
+</body>
+</html>
